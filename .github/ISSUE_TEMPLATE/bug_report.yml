@@ -1,0 +1,46 @@
+# Baseline: the helios public bug_report.yml, which passed the gate. Keep labels: as is — the standard requires them.
+name: Bug report
+description: Something in CubeBrowser does not behave as documented.
+labels: ["bug", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please remove anything private from logs and output before pasting them: addresses of private sites, cookies and local network addresses.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Launch CubeBrowser from Indigo
+        2. …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options: ["Page rendering", "HTTPS and certificates", "Controller input", "Launching from Indigo or Swiss", "Build", "Other / not sure"]
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "The release tag or commit, and where it runs (Dolphin version, or console and network adapter)."
+      placeholder: "v0.1.0-indigo-test on a GameCube with a BBA"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log excerpt
+      description: "What the screen shows, or Dolphin's log output. Scrubbed."
+      render: text
